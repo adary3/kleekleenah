@@ -13,3 +13,6 @@ build/
 .swarm/
 .claude/
 
+# Generated content (rebuilt by scripts/build-content.js)
+src/content/generated/
+

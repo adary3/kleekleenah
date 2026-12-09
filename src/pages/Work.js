@@ -1,46 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
-
-const PROJECTS = [
-  { n:'01', tags:['Chrome','Extension'], title:'KleeOnAI Assistant', desc:"I wanted AI that reads whatever page I'm on and answers questions about it without switching tabs. Currently in review on the Chrome Store.", status:'Building', statusFull:'In Review · Chrome', url:'https://github.com/kleeonai/kleeonai-assistant', featured:false },
-  { n:'02', tags:['Website','Multilingual','Client'], title:'INEX Partner', desc:"They had a basic Wix page. I rebuilt it — multilingual (FR, EN, TR, 中), full services architecture, AI assistant, WhatsApp integration and a commercial corridor map connecting Africa, Turkey and China.", status:'Live', statusFull:'Live · Client Project', url:'https://1c6a2480.inex-40h.pages.dev/', featured:false },
-  { n:'03', tags:['Website','Restaurant','Client'], title:'Azzurri', desc:"They had no website. I cold-approached them, built from scratch — Mediterranean fine dining meets vibrant nightlife. Reservations, full menu, events.", status:'Live', statusFull:'Live · Kigali', url:'https://d763efa7.inex-40h.pages.dev/', featured:false },
-  { n:'04', tags:['Directory','Pan-African','Free'], title:'Kleeopedia', desc:"The largest open directory of startup ideas Africa needs built. Ideas section: 1,056 startup ideas, 26 categories, 54 countries. Atlas section: 165+ curated resources. Free. No fluff. Built for the continent.", status:'Live', statusFull:'Live · Free', url:'https://kleeopediatlas.netlify.app', featured:true },
-  { n:'05', tags:['Audit','Research','Africa'], title:'The Ledger', desc:'Every "make money online" method audited against reality — the promise they sold you, against what actually happens with no audience, no portfolio, no capital. 43 methods. Honest verdicts. Built for Africa.', status:'Live', statusFull:'Live · Netlify', url:'https://auditledger.netlify.app/', featured:true },
-];
-
-const SC = {
-  Live:{ bg:'rgba(100,200,100,0.1)',color:'#6dc86d',border:'rgba(100,200,100,0.2)' },
-  Building:{ bg:'rgba(212,175,114,0.1)',color:'var(--gold)',border:'rgba(212,175,114,0.2)' },
-};
-
-function Card({ p }) {
-  const s = SC[p.status] || SC.Building;
-  return (
-    <div className="work-card r"
-      onMouseEnter={e=>e.currentTarget.style.background='var(--surface2)'}
-      onMouseLeave={e=>e.currentTarget.style.background='var(--surface)'}
-    >
-      <div className="work-card-num">{p.n}</div>
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:'1rem',marginBottom:'.5rem'}}>
-        <h3>{p.title}</h3>
-        <span className="work-status" style={{background:s.bg,color:s.color,border:`1px solid ${s.border}`,flexShrink:0}}>{p.status}</span>
-      </div>
-      <div style={{display:'flex',flexWrap:'wrap',gap:'.3rem',marginBottom:'.8rem'}}>
-        {p.tags.map(t=><span key={t} className="work-tag">{t}</span>)}
-      </div>
-      <p>{p.desc}</p>
-      <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.52rem',color:'var(--ink-dim)',opacity:.5,marginBottom:'.8rem'}}>{p.statusFull}</div>
-      {p.url&&<a href={p.url} target="_blank" rel="noreferrer" className="btn-s" style={{fontSize:'.6rem',padding:'.55rem 1rem',alignSelf:'flex-start'}}>Visit →</a>}
-    </div>
-  );
-}
+import ProjectCard from '../components/ProjectCard';
+import PROJECTS from '../content/generated/projects.json';
 
 export default function Work() {
   useReveal();
-  const featured = PROJECTS.filter(p=>p.featured);
-  const rest = PROJECTS.filter(p=>!p.featured);
+  const sorted = [...PROJECTS].sort((a, b) => (a.order || 0) - (b.order || 0));
+  const featured = sorted.filter(p=>p.featured);
+  const rest = sorted.filter(p=>!p.featured);
   return (
     <main>
       <div className="page-header">
@@ -53,12 +21,12 @@ export default function Work() {
       <div className="work-section">
         <div className="sl r" style={{marginBottom:'1.5rem'}}>Featured</div>
         <div className="work-featured-grid r">
-          {featured.map(p=><Card key={p.n} p={p} />)}
+          {featured.map(p=><ProjectCard key={p.slug} p={p} />)}
         </div>
 
         <div className="sl r" style={{marginBottom:'1.5rem',marginTop:'3rem'}}>All Projects</div>
         <div className="work-all-grid r">
-          {rest.map(p=><Card key={p.n} p={p} />)}
+          {rest.map(p=><ProjectCard key={p.slug} p={p} />)}
         </div>
       </div>
 
