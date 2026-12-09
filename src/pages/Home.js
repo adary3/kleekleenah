@@ -1,12 +1,12 @@
 ﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
+import { statusLabel } from '../components/ProjectCard';
+import PROJECTS from '../content/generated/projects.json';
 
-const FEATURED = [
-  { slug:'inex', order:'05', tags:['Website','Multilingual','Client'], title:'INEX Partner', description:'They had a basic Wix page. I rebuilt it from scratch — multilingual (FR, EN, TR, 中), full services architecture, AI assistant, WhatsApp integration and a commercial corridor map connecting Africa, Turkey and China.', status:'Live · Client Project', url:'https://1c6a2480.inex-40h.pages.dev/' },
-  { slug:'kleeopedia', order:'11', tags:['Directory','Pan-African','Free'], title:'Kleeopedia', description:'The largest open directory of startup ideas Africa needs built — and the tools to build them. Ideas section: 1,056 startup ideas across 26 categories and 54 African countries. Atlas section: 165+ curated resources for African builders. Free. No fluff.', status:'Live · Free', url:'https://kleeopediatlas.netlify.app' },
-  { slug:'ledger', order:'12', tags:['Audit','Research','Africa'], title:'The Ledger', description:'Every "make money online" method audited against reality. The promise they sold you, against what actually happens with no audience, no portfolio, no capital. 43 methods. Honest verdicts.', status:'Live · Netlify', url:'https://auditledger.netlify.app/' },
-];
+const FEATURED = [...PROJECTS]
+  .filter(p => p.featured)
+  .sort((a, b) => (a.order || 0) - (b.order || 0));
 
 export default function Home() {
   useReveal();
@@ -101,13 +101,13 @@ export default function Home() {
           <div className="tools-grid">
             {FEATURED.map((p,i)=>(
               <div key={p.slug} className="tool r" style={{transitionDelay:`${i*.08}s`}}>
-                <span className="tool-n">{p.order}</span>
+                <span className="tool-n">{String(p.order).padStart(2, '0')}</span>
                 <div style={{display:'flex',flexWrap:'wrap',gap:'.2rem',marginBottom:'.5rem'}}>
-                  {p.tags.map(t=><span key={t} className="tool-tag">{t}</span>)}
+                  {(p.tags || []).map(t=><span key={t} className="tool-tag">{t}</span>)}
                 </div>
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
-                <div className="tool-live"><span className="dot" />&nbsp;{p.status}</div>
+                <div className="tool-live"><span className="dot" />&nbsp;{statusLabel(p)}</div>
                 {p.url&&<a href={p.url} target="_blank" rel="noreferrer" className="tool-link">Visit →</a>}
               </div>
             ))}
