@@ -24,7 +24,7 @@ collections:
         field: { label: "Item", name: "item", widget: "string" }
       - { label: "WhatsApp Message", name: "whatsappMsg", widget: "string" }
       - { label: "Email Subject", name: "emailSubject", widget: "string" }
-      - { label: "Order", name: "order" }
+      - { label: "Order", name: "order", widget: "number" }
 
   - name: "projects"
     label: "Projects / Work"
@@ -39,7 +39,7 @@ collections:
       - { label: "Status", name: "status", widget: "select", options: ["Live", "Building", "Shipped", "Coming Soon"] }
       - { label: "Tags", name: "tags", widget: "list" }
       - { label: "Featured", name: "featured", widget: "boolean", default: false }
-      - { label: "Order", name: "order" }
+      - { label: "Order", name: "order", widget: "number" }
 
   - name: "settings"
     label: "Site Settings"
