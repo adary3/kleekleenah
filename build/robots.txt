@@ -1,4 +1,0 @@
-User-agent: *
-Disallow: /admin/
-Disallow: /free/
-Sitemap: https://kleeonai.com/sitemap.xml
