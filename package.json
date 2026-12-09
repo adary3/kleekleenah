@@ -11,7 +11,6 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "postbuild": "react-snap",
     "test": "react-scripts test"
   },
   "browserslist": {
@@ -28,10 +27,5 @@
   },
   "devDependencies": {
     "react-snap": "^1.23.0"
-  },
-  "reactSnap": {
-    "include": ["/", "/services", "/work", "/404.html"],
-    "exclude": ["/admin"],
-    "crawl": false
   }
 }
