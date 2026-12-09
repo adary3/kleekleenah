@@ -30,8 +30,8 @@
     "react-snap": "^1.23.0"
   },
   "reactSnap": {
-    "include": ["/", "/services", "/work", "/manifesto", "/404.html"],
-    "exclude": ["/free", "/admin"],
+    "include": ["/", "/services", "/work", "/404.html"],
+    "exclude": ["/admin"],
     "crawl": false
   }
 }

@@ -24,9 +24,7 @@ export default function Footer() {
             <div className="footer-col-title">Navigate</div>
             <Link to="/">Home</Link>
             <Link to="/work">Work</Link>
-            <Link to="/manifesto">Manifesto</Link>
-            <a href="/free">Free Pack</a>
-            <Link to="/privacy">Privacy</Link>
+                                    <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
           </div>
           <div className="footer-col">

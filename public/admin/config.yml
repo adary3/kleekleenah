@@ -6,24 +6,6 @@ media_folder: public/images
 public_folder: /images
 
 collections:
-  - name: "books"
-    label: "Books"
-    folder: "src/content/books"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Year", name: "year", widget: "string" }
-      - { label: "Book Number", name: "number", widget: "string", hint: "e.g. Book I, Book II" }
-      - { label: "Tagline", name: "tagline", widget: "string" }
-      - { label: "Description", name: "description", widget: "text" }
-      - { label: "Cover Style", name: "coverStyle", widget: "string", hint: "CSS class for cover design" }
-      - { label: "Price / Status", name: "price", widget: "string", hint: "e.g. Free, $12, Order via email" }
-      - { label: "Selar Link", name: "selarLink", widget: "string", required: false }
-      - { label: "Tags", name: "tags", widget: "list", default: [] }
-      - { label: "Featured", name: "featured", widget: "boolean", default: true }
-      - { label: "Order", name: "order", widget: "number", hint: "Display order (1 = first)" }
-
   - name: "services"
     label: "Services"
     folder: "src/content/services"
@@ -42,7 +24,7 @@ collections:
         field: { label: "Item", name: "item", widget: "string" }
       - { label: "WhatsApp Message", name: "whatsappMsg", widget: "string" }
       - { label: "Email Subject", name: "emailSubject", widget: "string" }
-      - { label: "Order", name: "order", widget: "number" }
+      - { label: "Order", name: "order" }
 
   - name: "projects"
     label: "Projects / Work"
@@ -57,17 +39,7 @@ collections:
       - { label: "Status", name: "status", widget: "select", options: ["Live", "Building", "Shipped", "Coming Soon"] }
       - { label: "Tags", name: "tags", widget: "list" }
       - { label: "Featured", name: "featured", widget: "boolean", default: false }
-      - { label: "Order", name: "order", widget: "number" }
-
-  - name: "manifesto"
-    label: "Manifesto"
-    files:
-      - label: "Manifesto"
-        name: "manifesto"
-        file: "src/content/manifesto.md"
-        fields:
-          - { label: "Title", name: "title", widget: "string" }
-          - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Order", name: "order" }
 
   - name: "settings"
     label: "Site Settings"

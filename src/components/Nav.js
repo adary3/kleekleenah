@@ -55,9 +55,7 @@ export default function Nav() {
           <li><button className="nav-text-btn" onClick={() => goToSection('about')}>Story</button></li>
           <li><NavLink to="/services" onClick={close}>Services</NavLink></li>
           <li><NavLink to="/work" onClick={close}>Work</NavLink></li>
-          <li><button className="nav-text-btn" onClick={() => goToSection('books')}>Books</button></li>
-          <li><NavLink to="/manifesto" onClick={close}>Manifesto</NavLink></li>
-          <li style={{position:'relative'}} ref={hireRef}>
+                    <li style={{position:'relative'}} ref={hireRef}>
             <button
               className="nav-hire"
               onClick={() => setHireOpen(h => !h)}
@@ -93,8 +91,6 @@ export default function Nav() {
         <Link to="/services" onClick={close}>Services</Link>
         <Link to="/work" onClick={close}>Work</Link>
         <button className="mobile-menu-btn" onClick={() => goToSection('about')}>Story</button>
-        <button className="mobile-menu-btn" onClick={() => goToSection('books')}>Books</button>
-        <Link to="/manifesto" onClick={close}>Manifesto</Link>
         <div style={{display:'flex',flexDirection:'column',gap:'.8rem',alignItems:'center',marginTop:'.5rem'}}>
           <a href="https://wa.me/250798695863?text=Hi%20Klee%2C%20I%27d%20like%20to%20hire%20you" target="_blank" rel="noopener noreferrer" className="m-hire" onClick={close}>WhatsApp Me ↗</a>
           <a href="mailto:hello@kleeonai.com?subject=Hire%20Enquiry" className="m-hire m-hire-outline" onClick={close}>Email Me ↗</a>

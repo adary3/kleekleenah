@@ -1,20 +1,11 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
 
-const BOOKS = [
-  { slug:'ai-exam', number:'Book I', year:'2024', tags:['Career','AI'], title:'AI Beyond the Exam', description:'Using AI to build careers, not just pass exams. The alternative nobody wrote.', tagline:'For the ones the exam never tested.', price:'Get it →', selarLink:'https://selar.com/m/abakar-ahmat-oumar1' },
-  { slug:'equanimity', number:'Book II', year:'2024', tags:['Mindset','Resilience'], title:'Equanimity', description:'Not a tools list. A book about how to think — then how to build.', price:'Get it →', selarLink:'https://selar.com/m/abakar-ahmat-oumar1' },
-  { slug:'playbook', number:'Book III', year:'2025', tags:['Prompting','Workflows'], title:'The African AI Playbook', description:"The tools are already here. I needed to actually use them — not just know they exist.", price:'Get it →', selarLink:'https://selar.com/m/abakar-ahmat-oumar1' },
-  { slug:'mirth', number:'Book IV · 33 Dispatches', year:'2026', tags:['Book IV','2026'], title:'Whispers of Mirth', description:"You were never the point. It's not for you. Read it anyway.", tagline:'', price:'', selarLink:'' },
-  { slug:'lazy', number:'Book V', year:'2026', tags:['Automation','Productivity'], title:'Too Lazy Too Bored to Post', description:"The daily automation system I built so I never have to think about content again. Set it once. Let it run.", price:'Get it on Selar →', selarLink:'https://selar.com/m/abakar-ahmat-oumar1' },
-];
-
 const FEATURED = [
-  { slug:'clarity', order:'01', tags:['AI','Web App'], title:'The Clarity Engine', description:"I couldn't articulate what I actually wanted. So I built 22 questions and an AI summary to force myself to say it clearly. Still use it.", status:'Live · Netlify', url:'https://kleeonaiengine.netlify.app/' },
   { slug:'inex', order:'05', tags:['Website','Multilingual','Client'], title:'INEX Partner', description:'They had a basic Wix page. I rebuilt it from scratch — multilingual (FR, EN, TR, 中), full services architecture, AI assistant, WhatsApp integration and a commercial corridor map connecting Africa, Turkey and China.', status:'Live · Client Project', url:'https://1c6a2480.inex-40h.pages.dev/' },
   { slug:'kleeopedia', order:'11', tags:['Directory','Pan-African','Free'], title:'Kleeopedia', description:'The largest open directory of startup ideas Africa needs built — and the tools to build them. Ideas section: 1,056 startup ideas across 26 categories and 54 African countries. Atlas section: 165+ curated resources for African builders. Free. No fluff.', status:'Live · Free', url:'https://kleeopediatlas.netlify.app' },
-  { slug:'ledger', order:'12', tags:['Audit','Research','Africa'], title:'The Ledger', description:'Every "make money online" method audited against reality. The promise they sold you, against what actually happens when you try it from zero — no audience, no portfolio, no capital. 43 methods. Honest verdicts.', status:'Live · Netlify', url:'https://auditledger.netlify.app/' },
+  { slug:'ledger', order:'12', tags:['Audit','Research','Africa'], title:'The Ledger', description:'Every "make money online" method audited against reality. The promise they sold you, against what actually happens with no audience, no portfolio, no capital. 43 methods. Honest verdicts.', status:'Live · Netlify', url:'https://auditledger.netlify.app/' },
 ];
 
 export default function Home() {
@@ -67,7 +58,7 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <div style={{marginTop:'2rem',paddingTop:'1.5rem',borderTop:'1px solid var(--border-dim)',fontFamily:"'JetBrains Mono',monospace",fontSize:'.58rem',color:'var(--ink-dim)',letterSpacing:'.06em',opacity:.5}}>Last updated · June 2026</div>
+                <div style={{marginTop:'2rem',paddingTop:'1.5rem',borderTop:'1px solid var(--border-dim)',fontFamily:"'JetBrains Mono',monospace",fontSize:'.58rem',color:'var(--ink-dim)',opacity:.5}}>Last updated · June 2026</div>
               </div>
             </div>
           </div>
@@ -124,33 +115,7 @@ export default function Home() {
           </div>
           <div className="see-all-wrap r">
             <Link to="/work" className="btn-p">See All Work →</Link>
-            <span className="count">12 projects total</span>
-          </div>
-        </div>
-      </section>
-
-      {/* BOOKS */}
-      <section id="books">
-        <div className="sw">
-          <div className="sl r">Written From Experience</div>
-          <h2 className="sh r">Books I Wrote<br /><em>For Myself.</em></h2>
-          <div className="books-grid">
-            {BOOKS.map((b,i)=>(
-              <div key={b.slug} className="book r" style={{transitionDelay:`${i*.08}s`,borderStyle:b.selarLink?'solid':'dashed'}}>
-                <div className="book-ey">{b.tags.join(' · ')}</div>
-                <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.5rem',letterSpacing:'.12em',color:'var(--gold)',opacity:.6,marginBottom:'.4rem'}}>{b.number} · {b.year}</div>
-                <h3>{b.title}</h3>
-                <p style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.72rem',color:'var(--ink-dim)',lineHeight:1.8,marginBottom:'1rem',flex:1}}>{b.description}</p>
-                {b.tagline&&<p style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:'.82rem',color:'var(--ink-dim)',marginBottom:'1rem'}}>{b.tagline}</p>}
-                {b.selarLink
-                  ?<a href={b.selarLink} target="_blank" rel="noreferrer" className="btn-s" style={{fontSize:'.65rem',padding:'.6rem 1.2rem'}}>{b.price}</a>
-                  :<span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.6rem',color:'var(--ink-dim)'}}>Order via <a href="mailto:hello@kleeonai.com" style={{color:'var(--gold)',textDecoration:'none'}}>email</a> or <a href="https://wa.me/250798695863" target="_blank" rel="noreferrer" style={{color:'var(--gold)',textDecoration:'none'}}>WhatsApp</a></span>
-                }
-              </div>
-            ))}
-          </div>
-          <div style={{marginTop:'2.5rem'}} className="r">
-            <a href="https://selar.com/m/abakar-ahmat-oumar1" target="_blank" rel="noreferrer" className="btn-s">Get the Books →</a>
+            <span className="count">{FEATURED.length} projects total</span>
           </div>
         </div>
       </section>
@@ -169,7 +134,7 @@ export default function Home() {
               <div>→ Ideas that are contrarian and make sense</div>
               <div>→ Anything that leaps instead of catching up</div>
             </div>
-            <a href="https://wa.me/250798695863?text=Hi%20Klee%2C%20I%20have%20a%20collaboration%20idea" target="_blank" rel="noreferrer" className="btn-p" style={{display:'inline-block'}}>Start the Conversation →</a>
+            <a href="https://wa.me/250798695863?text=Hi%20Klee%2C%20I%20have%20a%20collaboration%20idea" target="_blank" rel="noopener noreferrer" className="btn-p" style={{display:'inline-block'}}>Start the Conversation →</a>
           </div>
         </div>
       </section>
