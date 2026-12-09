@@ -58,7 +58,6 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <div style={{marginTop:'2rem',paddingTop:'1.5rem',borderTop:'1px solid var(--border-dim)',fontFamily:"'JetBrains Mono',monospace",fontSize:'.58rem',color:'var(--ink-dim)',opacity:.5}}>Last updated · June 2026</div>
               </div>
             </div>
           </div>
@@ -115,7 +114,6 @@ export default function Home() {
           </div>
           <div className="see-all-wrap r">
             <Link to="/work" className="btn-p">See All Work →</Link>
-            <span className="count">{FEATURED.length} projects total</span>
           </div>
         </div>
       </section>
