@@ -1,7 +1,7 @@
 ﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
-import { statusLabel } from '../components/ProjectCard';
+import { statusLabel, projectNumber } from '../components/ProjectCard';
 import PROJECTS from '../content/generated/projects.json';
 
 const FEATURED = [...PROJECTS]
@@ -101,7 +101,7 @@ export default function Home() {
           <div className="tools-grid">
             {FEATURED.map((p,i)=>(
               <div key={p.slug} className="tool r" style={{transitionDelay:`${i*.08}s`}}>
-                <span className="tool-n">{String(p.order).padStart(2, '0')}</span>
+                <span className="tool-n">{projectNumber(p, PROJECTS)}</span>
                 <div style={{display:'flex',flexWrap:'wrap',gap:'.2rem',marginBottom:'.5rem'}}>
                   {(p.tags || []).map(t=><span key={t} className="tool-tag">{t}</span>)}
                 </div>

@@ -8,12 +8,22 @@ const SC = {
 };
 
 export function statusLabel(p) {
-  return p.detail ? p.status + ' · ' + p.detail : p.status;
+  if (!p.detail) return p.status;
+  return p.detail.includes(' · ') ? p.detail : p.status + ' · ' + p.detail;
 }
 
-export default function ProjectCard({ p }) {
+export function sortedProjects(list) {
+  return [...list].sort((a, b) => (a.order || 0) - (b.order || 0));
+}
+
+export function projectNumber(p, all) {
+  const i = sortedProjects(all).findIndex(x => x.slug === p.slug);
+  return String(i + 1).padStart(2, '0');
+}
+
+export default function ProjectCard({ p, number }) {
   const s = SC[p.status] || SC.Building;
-  const n = String(p.order).padStart(2, '0');
+  const n = number;
   return (
     <div className="work-card r"
       onMouseEnter={e=>e.currentTarget.style.background='var(--surface2)'}

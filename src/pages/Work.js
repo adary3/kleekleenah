@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
-import ProjectCard from '../components/ProjectCard';
+import ProjectCard, { projectNumber } from '../components/ProjectCard';
 import PROJECTS from '../content/generated/projects.json';
 
 export default function Work() {
   useReveal();
   const sorted = [...PROJECTS].sort((a, b) => (a.order || 0) - (b.order || 0));
+  const num = p => projectNumber(p, PROJECTS);
   const featured = sorted.filter(p=>p.featured);
   const rest = sorted.filter(p=>!p.featured);
   return (
@@ -21,12 +22,12 @@ export default function Work() {
       <div className="work-section">
         <div className="sl r" style={{marginBottom:'1.5rem'}}>Featured</div>
         <div className="work-featured-grid r">
-          {featured.map(p=><ProjectCard key={p.slug} p={p} />)}
+          {featured.map(p=><ProjectCard key={p.slug} p={p} number={num(p)} />)}
         </div>
 
         <div className="sl r" style={{marginBottom:'1.5rem',marginTop:'3rem'}}>All Projects</div>
         <div className="work-all-grid r">
-          {rest.map(p=><ProjectCard key={p.slug} p={p} />)}
+          {rest.map(p=><ProjectCard key={p.slug} p={p} number={num(p)} />)}
         </div>
       </div>
 
