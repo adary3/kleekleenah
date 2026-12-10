@@ -51,7 +51,7 @@ export default function Home() {
               <div style={{border:'1px solid var(--border-dim)',padding:'2rem',background:'var(--surface2)'}}>
                 <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.55rem',letterSpacing:'.25em',textTransform:'uppercase',color:'var(--gold)',opacity:.7,marginBottom:'1.5rem'}}>Currently</div>
                 <div style={{display:'flex',flexDirection:'column',gap:'1.2rem'}}>
-                  {['Building Kleeopedia','Building an ERP system for African SMEs','Shipping new tools weekly'].map(item=>(
+                  {['Building Kleeopedia','Exploring Data Mining'].map(item=>(
                     <div key={item} style={{display:'flex',alignItems:'center',gap:'1rem'}}>
                       <span style={{width:'6px',height:'6px',borderRadius:'50%',background:'#5a8a5a',flexShrink:0,animation:'pulse 2s infinite'}} />
                       <span style={{fontSize:'.82rem',color:'var(--ink-dim)'}}>{item}</span>
