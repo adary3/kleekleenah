@@ -36,7 +36,23 @@ collections:
       - { label: "Year", name: "year", widget: "string" }
       - { label: "Description", name: "description", widget: "text" }
       - { label: "URL", name: "url", widget: "string", required: false }
-      - { label: "Status", name: "status", widget: "select", options: ["Live", "Building", "Shipped", "Coming Soon"] }
+      - { label: "Status", name: "status", widget: "select", options: ["Live", "Building", "In Review", "Coming Soon"] }
+      - { label: "Status Detail", name: "detail", widget: "string", required: false }
+      - { label: "Tags", name: "tags", widget: "list" }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Order", name: "order", widget: "number" }
+
+  - name: "data-mining"
+    label: "Data Mining"
+    folder: "src/content/data-mining"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "URL", name: "url", widget: "string", required: false }
+      - { label: "Status", name: "status", widget: "select", options: ["Live", "Building", "In Review", "Coming Soon"] }
+      - { label: "Status Detail", name: "detail", widget: "string", required: false }
       - { label: "Tags", name: "tags", widget: "list" }
       - { label: "Featured", name: "featured", widget: "boolean", default: false }
       - { label: "Order", name: "order", widget: "number" }
