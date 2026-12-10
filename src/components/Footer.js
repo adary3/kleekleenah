@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import DATA_MINING from '../content/generated/data-mining.json';
 
 export default function Footer() {
   return (
@@ -24,7 +25,8 @@ export default function Footer() {
             <div className="footer-col-title">Navigate</div>
             <Link to="/">Home</Link>
             <Link to="/work">Work</Link>
-                                    <Link to="/privacy">Privacy</Link>
+            {DATA_MINING.length > 0 && <Link to="/data-mining">Data Mining</Link>}
+            <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
           </div>
           <div className="footer-col">

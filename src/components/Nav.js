@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import DATA_MINING from '../content/generated/data-mining.json';
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -55,7 +56,8 @@ export default function Nav() {
           <li><button className="nav-text-btn" onClick={() => goToSection('about')}>Story</button></li>
           <li><NavLink to="/services" onClick={close}>Services</NavLink></li>
           <li><NavLink to="/work" onClick={close}>Work</NavLink></li>
-                    <li style={{position:'relative'}} ref={hireRef}>
+          {DATA_MINING.length > 0 && <li><NavLink to="/data-mining" onClick={close}>Data Mining</NavLink></li>}
+          <li style={{position:'relative'}} ref={hireRef}>
             <button
               className="nav-hire"
               onClick={() => setHireOpen(h => !h)}
@@ -90,6 +92,7 @@ export default function Nav() {
         <Link to="/" onClick={close}>Home</Link>
         <Link to="/services" onClick={close}>Services</Link>
         <Link to="/work" onClick={close}>Work</Link>
+        {DATA_MINING.length > 0 && <Link to="/data-mining" onClick={close}>Data Mining</Link>}
         <button className="mobile-menu-btn" onClick={() => goToSection('about')}>Story</button>
         <div style={{display:'flex',flexDirection:'column',gap:'.8rem',alignItems:'center',marginTop:'.5rem'}}>
           <a href="https://wa.me/250798695863?text=Hi%20Klee%2C%20I%27d%20like%20to%20hire%20you" target="_blank" rel="noopener noreferrer" className="m-hire" onClick={close}>WhatsApp Me ↗</a>
