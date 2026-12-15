@@ -10,7 +10,6 @@ export default function Footer() {
           <div>
             <div className="fb">Klee<span>OnAI</span></div>
             <p className="footer-tagline">"Gentlemen by day. Philosopher by night. Contrarian by necessity. Rebel by fate &amp; anarchist by choice."</p>
-            <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'.5rem',color:'var(--ink-dim)',opacity:.35,letterSpacing:'.08em'}}>Last updated · June 2026</div>
           </div>
           <div className="footer-col">
             <div className="footer-col-title">Services</div>
@@ -33,8 +32,6 @@ export default function Footer() {
             <div className="footer-col-title">Connect</div>
             <a href="https://x.com/kleeonai" target="_blank" rel="noopener noreferrer">X — @kleeonai</a>
             <a href="https://www.linkedin.com/in/abakar-ahmat-oumar-122b2a288/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://www.fiverr.com/kleeon_28" target="_blank" rel="noopener noreferrer">Fiverr</a>
-            <a href="https://selar.com/m/abakar-ahmat-oumar1" target="_blank" rel="noopener noreferrer">Selar</a>
             <a href="https://wa.me/250798695863" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
@@ -43,7 +40,6 @@ export default function Footer() {
           <div className="footer-socials">
             <a href="https://x.com/kleeonai" target="_blank" rel="noopener noreferrer">X</a>
             <a href="https://www.linkedin.com/in/abakar-ahmat-oumar-122b2a288/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://selar.com/m/abakar-ahmat-oumar1" target="_blank" rel="noopener noreferrer">Selar</a>
             <a href="https://wa.me/250798695863" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
