@@ -9,6 +9,6 @@ tags:
   - "Website"
   - "Multilingual"
   - "Client"
-featured: false
+featured: true
 order: 2
 ---
