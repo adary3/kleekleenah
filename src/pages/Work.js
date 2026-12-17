@@ -25,7 +25,7 @@ export default function Work() {
           {featured.map(p=><ProjectCard key={p.slug} p={p} number={num(p)} />)}
         </div>
 
-        <div className="sl r" style={{marginBottom:'1.5rem',marginTop:'3rem'}}>All Projects</div>
+        <div className="sl r" style={{marginBottom:'1.5rem',marginTop:'3rem'}}>More Projects</div>
         <div className="work-all-grid r">
           {rest.map(p=><ProjectCard key={p.slug} p={p} number={num(p)} />)}
         </div>
