@@ -5,12 +5,10 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Work from './pages/Work';
-import Manifesto from './pages/Manifesto';
+import DataMining from './pages/DataMining';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
-import Free from './pages/Free';
 import Demo from './pages/Demo';
-import ThankYou from './pages/ThankYou';
 import NotFound from './pages/NotFound';
 
 function useProtection() {
@@ -73,12 +71,10 @@ function Layout() {
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />
         <Route path="/work" element={<Work />} />
-        <Route path="/manifesto" element={<Manifesto />} />
+        <Route path="/data-mining" element={<DataMining />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
-        <Route path="/free" element={<Free />} />
         <Route path="/demo" element={<Demo />} />
-        <Route path="/thank-you" element={<ThankYou />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       {!noFooter.includes(pathname) && <Footer />}

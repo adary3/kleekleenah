@@ -3,15 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
+    "gray-matter": "^4.0.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.22.0",
     "react-scripts": "5.0.1"
   },
   "scripts": {
+    "prestart": "node scripts/build-content.js",
     "start": "react-scripts start",
+    "prebuild": "node scripts/build-content.js",
     "build": "react-scripts build",
-    "postbuild": "react-snap",
     "test": "react-scripts test"
   },
   "browserslist": {
@@ -25,13 +27,5 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "devDependencies": {
-    "react-snap": "^1.23.0"
-  },
-  "reactSnap": {
-    "include": ["/", "/services", "/work", "/manifesto", "/404.html"],
-    "exclude": ["/free", "/admin"],
-    "crawl": false
   }
 }
