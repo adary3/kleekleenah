@@ -43,14 +43,6 @@ const services = [
     wa:"Hi%20Klee%2C%20I'm%20interested%20in%20a%20Chatbot%20or%20API",
   },
   {
-    num:'06', id:'digital-products', icon:'❖',
-    title:'Digital Products',
-    tags:['Ebooks','Templates','Selar','Gumroad'],
-    desc:'Ebooks, playbooks, templates, tools — packaged and ready to sell. From writing to design to distribution setup on Selar or Gumroad.',
-    scope:['Product design and content structuring','PDF ebook design with professional layout','Template and prompt pack creation','Selar or Gumroad setup and listing','Sales page design and copywriting'],
-    wa:"Hi%20Klee%2C%20I'm%20interested%20in%20a%20Digital%20Product",
-  },
-  {
     num:'07', id:'browser-extensions', icon:'⬡',
     title:'Browser Extensions',
     tags:['Chrome','Manifest V3','JavaScript'],
