@@ -14,7 +14,7 @@ export default function Home() {
     <main>
       {/* HERO */}
       <section id="hero">
-        <div className="hero-eyebrow">AI Tools · Automation · Websites · Digital Products</div>
+        <div className="hero-eyebrow">AI Tools · Automation · Websites</div>
         <h1 className="hero-h1">
           <span className="w1">Life happens</span>
           <span className="w2">through you,</span>
@@ -76,7 +76,6 @@ export default function Home() {
               {n:'03',icon:'◈',title:'Website Design & Build',desc:'Fast, sharp, mobile-first websites built from scratch. Clean code that loads fast.',href:'/services#websites'},
               {n:'04',icon:'▲',title:'Landing Pages & Sales Pages',desc:'Single-purpose pages built to convert. Copy, design, done.',href:'/services#landing-pages'},
               {n:'05',icon:'✦',title:'AI Chatbots & API Integrations',desc:'Custom chatbots trained on your content, connected to your systems via API.',href:'/services#chatbots'},
-              {n:'06',icon:'❖',title:'Digital Products',desc:'Ebooks, playbooks, templates, tools — packaged and ready to sell.',href:'/services#digital-products'},
             ].map(s=>(
               <div key={s.n} className="svc r">
                 <span className="svc-n">{s.n}</span>

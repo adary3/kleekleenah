@@ -18,7 +18,6 @@ export default function Footer() {
             <Link to="/services#websites">Websites</Link>
             <Link to="/services#landing-pages">Landing Pages</Link>
             <Link to="/services#chatbots">Chatbots &amp; APIs</Link>
-            <Link to="/services#digital-products">Digital Products</Link>
           </div>
           <div className="footer-col">
             <div className="footer-col-title">Navigate</div>
